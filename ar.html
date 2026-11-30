@@ -24,6 +24,7 @@
       <symbol id="m-vulnerable" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0B1A2E" stroke="#24405F" /><circle cx="12" cy="8.2" r="3.4" fill="#E24B4A" /><circle cx="12" cy="15.8" r="3.4" fill="#E24B4A" /></symbol>
       <symbol id="m-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0B1A2E" stroke="#24405F" /><circle cx="12" cy="12" r="4.4" fill="none" stroke="#B4B2A9" stroke-width="2" /></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.5M6.5 10l5.5 5.5 5.5-5.5M5 20.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" /></symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
     </defs>
   </svg>
@@ -84,6 +85,26 @@
         <p class="hint">تتصفح من حاسوب؟ افتح هذه الصفحة على هاتف أندرويد لتثبيت منارة.</p>
       </div>
     </div>
+
+    <section class="wrap" aria-labelledby="film">
+      <div class="head">
+        <h2 id="film">منارة في دقيقتين</h2>
+        <p class="intro">فيلم قصير يشرح شكل الشبكة المزيفة، وكيف تحذّرك منارة قبل أن تنضم إليها.</p>
+      </div>
+      <div class="content">
+        <figure class="film">
+          <div class="screen">
+            <!-- The film downloads only when someone presses play (preload="none"). -->
+            <video controls preload="none" playsinline width="1920" height="1080" poster="media/manara-pitch-poster.jpg" aria-label="منارة في دقيقتين: فيلم عن شبكات الواي فاي المزيفة وكيف تكشفها منارة">
+              <source src="media/manara-pitch.mp4" type="video/mp4" />
+              <p>لا يستطيع متصفحك تشغيل هذا الفيلم. <a href="media/manara-pitch.mp4">نزّله</a> بدلًا من ذلك.</p>
+            </video>
+            <button class="play" type="button" hidden><svg aria-hidden="true"><use href="#i-play" /></svg><span class="sr-only">شغّل الفيلم</span></button>
+          </div>
+          <figcaption class="meta">فيلم <span class="num">2:05</span> · <span class="num">36</span> ميغابايت · باللغة الإنجليزية</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="wrap" aria-labelledby="answers">
       <div class="head">
@@ -177,6 +198,15 @@
 
   <script>
     if (!/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("not-android");
+    // The gold play button covers the poster until the film starts; the native controls stay.
+    document.querySelectorAll(".film").forEach(function (fig) {
+      var video = fig.querySelector("video"), button = fig.querySelector(".play");
+      // With JavaScript, the poster shows only the gold button; the controls appear once it plays.
+      button.hidden = false;
+      video.controls = false;
+      button.addEventListener("click", function () { video.play(); });
+      video.addEventListener("play", function () { button.hidden = true; video.controls = true; });
+    });
     // Remember the language the visitor picks.
     document.querySelectorAll("[data-lang]").forEach(function (a) {
       a.addEventListener("click", function () { try { localStorage.setItem("manara-lang", a.dataset.lang); } catch (e) {} });

@@ -16,6 +16,7 @@ Manara's beam sweeps a night sea and each network, drawn as a boat, carries its 
 | `style.css` | Styles for both pages, with the app's night and day colours |
 | `fonts/` | The app's fonts as web fonts (Fraunces, El Messiri, and Aref Ruqaa cut down to "منارة"), with their SIL OFL licences |
 | `logo.png` | App icon, used in the lockup and as the favicon |
+| `media/` | The two-minute film (`manara-pitch.mp4`, H.264, 36 MB) and its poster frame. The film only downloads when someone presses play |
 | `PRODUCT.md` | What Manara is and who the site is for (design notes, not served) |
 | `.impeccable/` | Design notes from the Impeccable skill (not served) |
 | `.vercelignore` | Keeps the design notes and any local APK out of the deployed site |

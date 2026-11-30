@@ -276,6 +276,43 @@ section h2 { font-size: clamp(26px, 6vw, 34px); line-height: 1.15; }
 html[lang="ar"] section h2 { line-height: 1.5; }
 .head .intro { margin-top: 12px; color: var(--text-2); max-width: 36em; }
 
+/* The film: a night screen with a gold play button, like the download's. */
+.film { margin: 24px 0 0; }
+/* The film fills its frame edge to edge; the frame's edge is an inset outline. */
+.film .screen {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  outline: 1px solid var(--hair);
+  outline-offset: -1px;
+  box-shadow: 0 18px 36px -18px rgba(7, 18, 34, 0.45);
+}
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--navy-deep); }
+.film .play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--amber-ink);
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(7, 18, 34, 0.8);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.film .play[hidden] { display: none; }
+/* Chrome draws its own centre play button; the gold one replaces it. */
+.film video::-webkit-media-controls-overlay-play-button { display: none; }
+.film .play:hover { transform: scale(1.06); }
+.film .play svg { width: 34px; height: 34px; margin-inline-start: 4px; }
+html[dir="rtl"] .film .play svg { margin-inline-start: 0; margin-inline-end: 4px; }
+.film .play:focus-visible { outline-color: var(--gold); outline-offset: 4px; border-radius: 50%; }
+.film .meta { text-align: start; margin-top: 10px; }
+
 /* Verdicts: the buoyage legend, each mark in its navy porthole. */
 .legend { list-style: none; margin: 26px 0 0; padding: 0; border-top: 2px solid var(--rail); }
 .legend li {

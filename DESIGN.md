@@ -388,6 +388,10 @@ Tactile and quiet: one strong pill for the job, and nothing competing with it.
 - **Hover / Active:** brightness rises to 1.06 and the pill lifts 1px; pressing moves it 1px down. Transitions run 0.25s on cubic-bezier(0.16, 1, 0.3, 1) and are removed under reduced motion.
 - **Focus:** every focusable element takes a 3px outline, offset 3px, with 6px corners, in the accent colour: Beam Gold by night and Dark Amber (#854F0B) by day, which clears 3:1 against Day Sky and Gallery White. Inside the always-night hero (the lantern room and its language switch) the ring stays Beam Gold in both modes.
 - **Language switch (ghost pill):** sits in the scene's top inline-end corner, 16px in. Night Navy glass at 80% opacity, a 1px Porthole Rim edge, padding 5px 15px, a Signal Sky Blue label at 15px and 600, set in the target language's own face (El Messiri for العربية, the system sans for English). On hover the label turns Lamplit White and the edge Signal Sky Blue.
+- **Film play button:** an 84px Beam Gold disc with an Amber Ink play triangle (34px, nudged 4px toward the inline end so it sits optically centred), centred on the film's poster with the hanging button shadow. It is the only control on the poster: the film's native controls appear once it plays, and Chrome's own centre button is hidden.
+
+### Film
+The two-minute film sits in its own section, the first after the lantern room ("Manara in two minutes"). It is a 16:9 screen with 14px corners, an inset 1px hairline edge and the gallery card's shadow, and the film fills it edge to edge. The poster is the film's "EVIL TWIN" title card (`media/manara-pitch-poster.jpg`). The film loads nothing until someone presses play (preload none), and its caption states the length, size and language, so a visitor on mobile data knows what pressing play costs.
 
 ### Links
 - **Style:** secondary text colour with a 1px underline offset 0.22em. On hover they take the text colour.
