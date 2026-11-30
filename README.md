@@ -2,7 +2,7 @@
 
 A static website where people can download the Manara Android app (APK), in English and Arabic.
 It's plain HTML and CSS with no build step. It's hosted on Vercel at
-https://manara-sooty-xi.vercel.app, which redeploys every time `main` is pushed.
+https://manarawifi.vercel.app, which redeploys every time `main` is pushed.
 
 The page is drawn in the app's own lighthouse world: it opens on the lantern room, where
 Manara's beam sweeps a night sea and each network, drawn as a boat, carries its verdict mark.
