@@ -29,7 +29,7 @@ check is shown as Unknown, never as safe.
 
 ## Operating Context
 
-- Android 7.0 or later. The APK is a debug build of version 1.0, about 164 MB, installed by
+- Android 7.0 or later. The APK is a debug build of version 1.0.1, about 164 MB, installed by
   sideloading: the browser needs "install unknown apps" permission, and Play Protect may warn
   about an unknown app.
 - The app needs precise location (Android only gives Wi-Fi scan results to apps that have it).
